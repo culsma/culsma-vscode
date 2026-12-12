@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3 — 2026-12-12
+
+- Highlight `gas_medium`, `liquid_medium`, `composition`, and `medium_component`
+  calls introduced in Culsma 1.0.11.
+- Recognize the enum types and members of `CompositionBasis`, `CompositionCoverage`,
+  and Culsma 1.0.12's `MembraneType`.
+
 ## 0.4.2 — 2026-11-09
 
 - Highlight typed enums, material selectors and replacement, current contents

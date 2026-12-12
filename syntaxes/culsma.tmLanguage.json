@@ -221,7 +221,7 @@
       "patterns": [
         {
           "name": "support.function.culsma",
-          "match": "\\b(container|tube|well|plate|chamber|surface|content|blood|reagent|buffer|stream|data_ref|data_group_ref|data_schema|sep|frac|img|ecp|phy|agit|schedule|hold|transition|unknown)\\b(?=\\s*\\()"
+          "match": "\\b(container|tube|well|plate|chamber|surface|content|blood|reagent|buffer|gas_medium|liquid_medium|composition|medium_component|stream|data_ref|data_group_ref|data_schema|sep|frac|img|ecp|phy|agit|schedule|hold|transition|unknown)\\b(?=\\s*\\()"
         },
         {
           "name": "support.function.program.culsma",
@@ -256,7 +256,7 @@
     "enum-members": {
       "patterns": [
         {
-          "match": "\\b(AgitationMode|BeadProperty|CentrifugalFiltrationProgramOutput|CentrifugeProgramOutput|ChromatographyAxis|ChromatographyOrder|ConstraintRequirement|ContainerKind|ContentKind|ContentRole|ContentState|ContentType|DataKind|DensityGradientAxis|DensityGradientOrder|DisruptProgramOutput|DisruptionMethod|FieldProgramOutput|FiltrationDrive|FiltrationProgramOutput|MagneticProgramOutput|MaterialRelation|ObservationUnit|PhasePartitionProgramOutput|PlateFormat|PrecipitationProgramOutput|ReadoutQuantity|ScheduleMode|SepProgramOutput|ShakeMotion)\\s*\\.\\s*([A-Z][A-Z0-9_]*)\\b",
+          "match": "\\b(AgitationMode|BeadProperty|CentrifugalFiltrationProgramOutput|CentrifugeProgramOutput|ChromatographyAxis|ChromatographyOrder|CompositionBasis|CompositionCoverage|ConstraintRequirement|ContainerKind|ContentKind|ContentRole|ContentState|ContentType|DataKind|DensityGradientAxis|DensityGradientOrder|DisruptProgramOutput|DisruptionMethod|FieldProgramOutput|FiltrationDrive|FiltrationProgramOutput|MagneticProgramOutput|MaterialRelation|MembraneType|ObservationUnit|PhasePartitionProgramOutput|PlateFormat|PrecipitationProgramOutput|ReadoutQuantity|ScheduleMode|SepProgramOutput|ShakeMotion)\\s*\\.\\s*([A-Z][A-Z0-9_]*)\\b",
           "captures": {
             "1": {
               "name": "support.type.enum.culsma"

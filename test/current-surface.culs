@@ -58,3 +58,15 @@ protocol ScopedOperations(sample, separation_program, fractionation_program) {
   let bulk_concentration = 25ug_per_mL;
   return result_bundle = { tube: collected, nested: [sample] };
 }
+
+protocol MediumOptions(source) {
+  let air = gas_medium(composition = composition(
+    coverage = CompositionCoverage.PARTIAL,
+    components = [medium_component(material = "CO2", quantity = 5%, basis = CompositionBasis.VOLUME_FRACTION)]
+  ));
+  let liquid = liquid_medium(source = source);
+  let composition = CompositionCoverage.COMPLETE;
+  let surface_kind = MembraneType.CONTAINER_SURFACE;
+  let membrane_kind = MembraneType.FILTER_MEMBRANE;
+  let matrix_kind = MembraneType.GEL_MATRIX;
+}

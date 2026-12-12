@@ -123,7 +123,22 @@ const expectations = [
   ["frac", "support.function.culsma"],
   ["10ng_per_uL", "constant.numeric.quantity.culsma"],
   ["25ug_per_mL", "constant.numeric.quantity.culsma"],
-  ["result_bundle", "variable.parameter.culsma"]
+  ["result_bundle", "variable.parameter.culsma"],
+  ["gas_medium", "support.function.culsma"],
+  ["liquid_medium", "support.function.culsma"],
+  ["medium_component", "support.function.culsma"],
+  ["composition", "variable.parameter.culsma"],
+  ["composition", "support.function.culsma", 1],
+  ["composition", "variable.other.culsma", 2],
+  ["CompositionCoverage", "support.type.enum.culsma"],
+  ["PARTIAL", "constant.language.symbol.culsma"],
+  ["COMPLETE", "constant.language.symbol.culsma"],
+  ["CompositionBasis", "support.type.enum.culsma"],
+  ["VOLUME_FRACTION", "constant.language.symbol.culsma"],
+  ["MembraneType", "support.type.enum.culsma"],
+  ["CONTAINER_SURFACE", "constant.language.symbol.culsma"],
+  ["FILTER_MEMBRANE", "constant.language.symbol.culsma"],
+  ["GEL_MATRIX", "constant.language.symbol.culsma"]
 ];
 for (const [text, expectedScope, occurrence] of expectations) {
   assert.ok(scopesFor(text, occurrence).includes(expectedScope), `${text} is missing ${expectedScope}`);
