@@ -1,66 +1,38 @@
 # Publishing Culsma Language Support
 
-## First-time Marketplace setup
+## Trusted Publishing
 
-1. Sign in to the [Visual Studio Marketplace publisher management
-   page](https://marketplace.visualstudio.com/manage/publishers/) with the
-   Microsoft account that will own the Culsma publisher.
-2. Create or confirm the immutable publisher ID `culsma`.
-3. If that ID is unavailable, update `publisher` in `package.json` before the
-   first upload. The extension ID is `<publisher>.culsma`.
-4. Accept the Marketplace publisher terms and complete any account details
-   requested by Microsoft.
+The [Marketplace publisher](https://marketplace.visualstudio.com/manage/publishers/culsma/trustedpublishing)
+trusts the GitHub Actions workflow `release.yml` in `culsma/culsma-vscode`
+with the environment `marketplace`. The environment allows the branch
+`main` and tags matching `v*.*.*`. Keep these names in sync with the
+[Trusted Publishing policy](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
+Only the publishing job can request an OIDC token. No Marketplace PAT is needed.
 
-The GitHub organization name does not reserve a Visual Studio Marketplace
-publisher ID.
+## Stable releases
 
-## Release checklist
+1. Set the same version in `package.json`, `package-lock.json`, and
+   `CHANGELOG.md`. Add reviewed notes in `release-notes/vX.Y.Z.md`.
+2. Run `npm ci`, `npm test`, `npm run list-package`, and `npm run package`
+   with Node.js 22 or later. Check representative files and the VSIX contents,
+   including the licenses and artwork.
+3. Merge to `main`. Push a new `vX.Y.Z` tag at the reviewed commit.
+   If a branch shares the name, push the explicit `refs/tags/vX.Y.Z` ref.
+4. Follow [Release](https://github.com/culsma/culsma-vscode/actions/workflows/release.yml).
+   It checks the tagged commit belongs to main, runs grammar tests, creates
+   the GitHub Release and uploads the same VSIX to Marketplace. Success requires
+   the public stable version and SHA-256 to match the GitHub asset.
 
-1. Confirm that `package.json`, `CHANGELOG.md`, and the intended Git tag use the
-   same `major.minor.patch` version.
-2. Confirm that current Culsma keywords, units, constructors, programs, members,
-   and methods are represented in the TextMate grammar and test fixture.
-3. Run:
+## Retry or backfill
 
-   ```sh
-   npm ci
-   npm test
-   npm run list-package
-   npm run package
-   ```
+Run **Release** from `main` with the existing tag and leave the preview option
+off. An existing public stable GitHub Release supplies its original VSIX.
+If Marketplace verification times out, check the publisher dashboard for
+rejection details or pending verification. A retry accepts a duplicate version
+only when the public checksum matches. Keep the original tag and release intact.
 
-4. Install the generated VSIX in VS Code and visually inspect representative
-   `.culs` files under at least one light and one dark theme.
-5. Confirm that the VSIX contains `LICENSE`, `THIRD_PARTY_NOTICES.md`, the
-   Orbitron OFL text, the PNG icon and wordmark, and no source-control metadata,
-   tests, publishing notes, or development dependencies.
-6. Add reviewed notes at `release-notes/vX.Y.Z.md`, then push the reviewed
-   commit and version tag to GitHub.
-7. In GitHub Actions, run the **Release** workflow with the existing tag and the
-   intended pre-release setting (`false` for stable releases). The workflow rebuilds from that tag, runs the
-   grammar tests, and creates the GitHub Release with its VSIX attachment.
-8. In the Marketplace publisher management page, add a new extension or update
-   the existing one by manually uploading the generated VSIX.
+## GitHub previews
 
-For an intentional preview, use `npm run package:pre-release` instead. If a
-GitHub Release was created manually with the verified local VSIX, do not run
-the creation workflow again for that tag.
-
-VS Code extension versions must remain plain `major.minor.patch`; pre-release
-status is carried by the VSIX packaging/publishing flag, not a SemVer suffix.
-
-## Post-upload checks
-
-1. Confirm that the Marketplace page shows the Culsma icon, wordmark, repository,
-   issue tracker, Apache-2.0 license, changelog, and intended stable/preview channel.
-2. Install the Marketplace build into a clean VS Code profile.
-3. Confirm `.culs` language detection and representative highlighting for
-   `plate(...)`, quantity units, comments, strings, mutation, container views,
-   and `.partition(...)`.
-4. Record the Marketplace URL in `README.md` after the first successful upload.
-
-## Future automated publishing
-
-Do not commit publisher credentials or access tokens. Prefer Microsoft Entra ID
-workload identity for future automated Marketplace publishing rather than
-introducing a new long-lived Azure DevOps global PAT.
+The preview checkbox is available for existing tags without a release. It packages
+a pre-release VSIX and skips Marketplace publication. Pushing a new `vX.Y.Z`
+tag always starts the stable workflow.
